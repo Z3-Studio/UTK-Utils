@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Z3.Utils.ExtensionMethods
 {
@@ -8,6 +9,11 @@ namespace Z3.Utils.ExtensionMethods
         public static TimeSpan SecondsToMiliseconds(this float seconds)
         {
             return TimeSpan.FromSeconds(seconds);
+        }
+
+        public static float RandomSymmetric(this float value)
+        {
+            return Random.Range(-value, value);
         }
 
         public static float RoundTo(this float value, int decimalPlaces)

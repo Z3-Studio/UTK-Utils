@@ -50,5 +50,7 @@ namespace Z3.Utils
 
             return result;
         }
+
+        public static string ToNewLine<TObject>(this IEnumerable<TObject> text) => string.Join(Environment.NewLine, text);
     }
 }
