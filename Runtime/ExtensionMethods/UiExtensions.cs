@@ -69,7 +69,6 @@ namespace Z3.Utils.ExtensionMethods
 
         public static void SkipVerticalNavigation(this Selectable selectable)
         {
-            selectable.gameObject.SetActive(false);
             Selectable up = selectable.navigation.selectOnUp;
             Selectable down = selectable.navigation.selectOnDown;
 
@@ -90,7 +89,6 @@ namespace Z3.Utils.ExtensionMethods
 
         public static void SkipHorizontalNavigation(this Selectable selectable)
         {
-            selectable.gameObject.SetActive(false);
             Selectable left = selectable.navigation.selectOnLeft;
             Selectable right = selectable.navigation.selectOnRight;
 
