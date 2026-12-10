@@ -1,21 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Z3.Utils
 {
-    public class DebugDrawer : Singleton<DebugDrawer>
+    [AutoStaticsCleanup]
+    public partial class DebugDrawer : Singleton<DebugDrawer>
     {
         public static bool Active { get; set; } = true;
 
         private static Dictionary<string, GizmosHandler> gizmosHandler = new();
-
-        protected override void OnDestroy()
-        {
-            base.OnDestroy();
-            gizmosHandler.Clear();
-        }
 
         private static void Add(Action drawMethod, float duration, string key)
         {

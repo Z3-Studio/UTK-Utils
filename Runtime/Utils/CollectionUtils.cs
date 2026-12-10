@@ -2,10 +2,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Z3.Utils
 {
+    [NoAutoStaticsCleanup]
     public static class CollectionUtils
     {
         public static Vector2Int[] IntSides = { Vector2Int.right, Vector2Int.down, Vector2Int.left, Vector2Int.up };

@@ -4,6 +4,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Unity.Scripting.LifecycleManagement;
 using Object = UnityEngine.Object;
 
 #if UNITY_EDITOR
@@ -12,6 +13,7 @@ using UnityEditor;
 
 namespace Z3.Utils.Editor
 {
+    [NoAutoStaticsCleanup]
     public static class EditorUtils
     {
         /// <param name="relativePath"> Example: Assets/MyFolder/MyAsset.asset </param>

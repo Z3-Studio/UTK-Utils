@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -33,7 +34,8 @@ namespace Z3.Utils
     /// It is recommended in PlayerSettings to set Logging and Warning to None to avoid callstack appearing in builds.
     /// </remarks>
     [CreateAssetMenu(menuName = Z3Path.ScriptableObjects + "Logger", fileName = "New" + nameof(DebugLogger))]
-    public class DebugLogger : ScriptableObject
+    [AutoStaticsCleanup]
+    public partial class DebugLogger : ScriptableObject
     {
         [SerializeField] private LogConfig editorLogConfig;
         [SerializeField] private LogConfig runtimeLogConfig;

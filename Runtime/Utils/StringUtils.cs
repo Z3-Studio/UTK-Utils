@@ -2,10 +2,12 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Unity.Scripting.LifecycleManagement;
 using Z3.Utils.ExtensionMethods;
 
 namespace Z3.Utils
 {
+    [NoAutoStaticsCleanup]
     public static class StringUtils
     {
         private static Dictionary<Type, string> cachedNiceString = new();
