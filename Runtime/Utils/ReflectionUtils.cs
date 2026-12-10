@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using UnityEngine.Assemblies;
 using Z3.Utils.ExtensionMethods;
 
 namespace Z3.Utils
@@ -25,7 +26,7 @@ namespace Z3.Utils
         /// <summary> All assemblies </summary>
         public static IEnumerable<Type> GetDeriveredConcreteTypes(Type type)
         {
-            return AppDomain.CurrentDomain.GetAssemblies()
+            return CurrentAssemblies.GetLoadedAssemblies()
                .SelectMany(a => a.GetTypes())
                .Where(t => type.IsAssignableFrom(t) && !t.IsAbstract && t != type);
         }
@@ -45,10 +46,13 @@ namespace Z3.Utils
             return target.GetType().IsDefined(typeof(T));
         }
 
-        public static FieldInfo GetField(object target, string name)
-        {
-            return GetMember(target, type => type.GetField(name, InstanceDeclared));
-        }
+        public static FieldInfo GetField(object target, string name) => GetField(target.GetType(), name);
+
+        public static FieldInfo GetField(Type type, string name) => GetMember(type, t => t.GetField(name, InstanceDeclared));
+
+        public static PropertyInfo GetProperty(object target, string name) => GetProperty(target.GetType(), name);
+
+        public static PropertyInfo GetProperty(Type type, string name) => GetMember(type, t => t.GetProperty(name, InstanceDeclared));
 
         public static List<FieldInfo> GetAllFields(object target)
         {
@@ -227,20 +231,16 @@ namespace Z3.Utils
         }
         #endregion
 
-        public static TMember GetMember<TMember>(object target, Func<Type, TMember> getMember) where TMember : MemberInfo
-        {
-            Type currentType = target.GetType();
+        public static TMember GetMember<TMember>(object target, Func<Type, TMember> getMember) where TMember : MemberInfo => GetMember(target.GetType(), getMember);
 
-            // Get all members from all inherit classes
-            while (currentType is not null)
+        public static TMember GetMember<TMember>(Type type, Func<Type, TMember> getMember) where TMember : MemberInfo
+        {
+            // Note: a private member of a base class is only returned by the base class itself
+            for (Type currentType = type; currentType != null; currentType = currentType.BaseType)
             {
-                // Get all members with attribute and into the dictionary
                 TMember member = getMember(currentType);
                 if (member != null)
                     return member;
-
-                // Go to base class
-                currentType = currentType.BaseType;
             }
 
             return null;
