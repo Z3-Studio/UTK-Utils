@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Z3.Utils
@@ -5,6 +6,7 @@ namespace Z3.Utils
     /// <summary>
     /// Temporary
     /// </summary>
+    [NoAutoStaticsCleanup]
     public abstract class Singleton<T> : MonoBehaviour where T : MonoBehaviour 
     {
         protected static T Instance { get; private set; }

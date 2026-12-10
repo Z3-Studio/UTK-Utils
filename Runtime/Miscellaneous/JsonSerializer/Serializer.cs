@@ -5,12 +5,14 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using Z3.Utils.ExtensionMethods;
 using Object = UnityEngine.Object;
 
 namespace Z3.Utils
 {
+    [NoAutoStaticsCleanup]
     public static class Serializer
     {
         private static readonly JsonSerializerSettings Settings = new()
@@ -37,14 +39,8 @@ namespace Z3.Utils
             ContractResolver = UnitySerializable
         };
 
-        private static readonly JsonSerializer FromJsonSerializer;
-        private static readonly JsonSerializer ToJsonSerializer;
-
-        static Serializer()
-        {
-            FromJsonSerializer = JsonSerializer.CreateDefault(Settings);
-            ToJsonSerializer = JsonSerializer.CreateDefault(ReadableSettings);
-        }
+        private static readonly JsonSerializer FromJsonSerializer = JsonSerializer.CreateDefault(Settings);
+        private static readonly JsonSerializer ToJsonSerializer = JsonSerializer.CreateDefault(ReadableSettings);
 
         public static string ToJson<T>(T data)
         {
